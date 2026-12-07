@@ -1,0 +1,22 @@
+name: Rename to index.html
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename dating-for-mens.html to index.html
+        run: |
+          if [ -f dating-for-mens.html ]; then
+            git config user.name "salamat-ali769"
+            git config user.email "salamat-ali769@users.noreply.github.com"
+            git mv dating-for-mens.html index.html
+            git commit -m "Rename dating-for-mens.html to index.html"
+            git push
+          else
+            echo "dating-for-mens.html not found, nothing to do"
+          fi
